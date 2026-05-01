@@ -11,6 +11,6 @@ class Api::V1::DepositsController < Api::V1::BaseController
   private
 
   def deposit_params
-  params.expect(deposit: [:amount])
+  params.expect(deposit: [ :amount ])
 end
 end

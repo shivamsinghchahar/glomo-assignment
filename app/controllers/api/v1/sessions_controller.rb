@@ -9,6 +9,6 @@ class Api::V1::SessionsController < Api::V1::BaseController
   private
 
   def session_params
-  params.expect(session: [:email, :pin])
+  params.expect(session: [ :email, :pin ])
 end
 end
