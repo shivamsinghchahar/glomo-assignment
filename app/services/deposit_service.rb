@@ -11,10 +11,16 @@ class DepositService
   end
 
   def call
-    raise InvalidAmountError, "Deposit amount must be greater than zero" unless amount.to_d.positive?
+    begin
+      numeric_amount = Float(amount)
+    rescue ArgumentError, TypeError
+      raise InvalidAmountError, "Amount must be a valid number"
+    end
+
+    raise InvalidAmountError, "Deposit amount must be greater than zero" unless numeric_amount.positive?
 
     user.transaction do
-      user.balance += amount.to_d
+      user.balance += numeric_amount
       user.save!
     end
 
