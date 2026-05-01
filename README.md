@@ -21,7 +21,7 @@ bundle exec rspec
 ```bash
 curl -X POST http://localhost:3000/api/v1/session \
   -H "Content-Type: application/json" \
-  -d '{"email": "alice@example.com", "pin": "1234"}'
+  -d '{"session": {"email": "alice@example.com", "pin": "1234"}}'
 ```
 
 **Response (201):**
@@ -45,7 +45,7 @@ curl http://localhost:3000/api/v1/balance \
 curl -X POST http://localhost:3000/api/v1/deposit \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <token>" \
-  -d '{"amount": 50.00}'
+  -d '{"deposit": {"amount": 50.00}}'
 ```
 
 **Response (200):**
