@@ -1,9 +1,5 @@
-class DepositService
+class DepositService < ApplicationService
   class InvalidAmountError < StandardError; end
-
-  def self.call(**args)
-    new(**args).call
-  end
 
   def initialize(user:, amount:)
     @user = user

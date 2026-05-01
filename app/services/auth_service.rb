@@ -1,11 +1,7 @@
-class AuthService
+class AuthService < ApplicationService
   class AuthenticationError < StandardError; end
 
   TOKEN_EXPIRY = 24.hours
-
-  def self.call(**args)
-    new(**args).call
-  end
 
   def initialize(email:, pin:)
     @email = email

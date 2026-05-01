@@ -7,7 +7,7 @@ RSpec.describe "Api::V1::Deposits", type: :request do
   describe "POST /api/v1/deposit" do
     context "with valid amount" do
       it "returns 200 with updated balance" do
-        post "/api/v1/deposit", params: { amount: 50.00 }, headers: auth_headers
+        post "/api/v1/deposit", params: { deposit: { amount: 50.00 } }, headers: auth_headers
 
         expect(response).to have_http_status(:ok)
         expect(json_response["data"]["balance"]).to eq("150.00")
@@ -16,7 +16,7 @@ RSpec.describe "Api::V1::Deposits", type: :request do
 
     context "with zero amount" do
       it "returns 422" do
-        post "/api/v1/deposit", params: { amount: 0 }, headers: auth_headers
+        post "/api/v1/deposit", params: { deposit: { amount: 0 } }, headers: auth_headers
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response["error"]).to eq("Deposit amount must be greater than zero")
@@ -25,7 +25,7 @@ RSpec.describe "Api::V1::Deposits", type: :request do
 
     context "with negative amount" do
       it "returns 422" do
-        post "/api/v1/deposit", params: { amount: -10.00 }, headers: auth_headers
+        post "/api/v1/deposit", params: { deposit: { amount: -10.00 } }, headers: auth_headers
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response["error"]).to eq("Deposit amount must be greater than zero")
@@ -34,7 +34,7 @@ RSpec.describe "Api::V1::Deposits", type: :request do
 
     context "with non-numeric amount" do
       it "returns 422" do
-        post "/api/v1/deposit", params: { amount: "abc" }, headers: auth_headers
+        post "/api/v1/deposit", params: { deposit: { amount: "abc" } }, headers: auth_headers
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response["error"]).to eq("Amount must be a valid number")
@@ -43,7 +43,7 @@ RSpec.describe "Api::V1::Deposits", type: :request do
 
     context "without token" do
       it "returns 401" do
-        post "/api/v1/deposit", params: { amount: 50.00 }
+        post "/api/v1/deposit", params: { deposit: { amount: 50.00 } }
 
         expect(response).to have_http_status(:unauthorized)
       end
