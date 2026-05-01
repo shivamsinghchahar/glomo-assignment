@@ -45,6 +45,7 @@ group :development, :test do
   # Testing
   gem "rspec-rails"
   gem "factory_bot_rails"
+  gem "faker"
 
   # Audits gems for known security defects (use config/bundler-audit.yml to ignore issues)
   gem "bundler-audit", require: false
