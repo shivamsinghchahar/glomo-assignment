@@ -1,24 +1,73 @@
-# README
+# Simplified Banking System API
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Rails 8.1 REST API for user authentication, balance retrieval, and fund deposits.
 
-Things you may want to cover:
+## Setup
 
-* Ruby version
+```bash
+# Install dependencies
+bundle install
 
-* System dependencies
+# Set up database
+bin/rails db:create db:migrate db:seed
 
-* Configuration
+# Run tests
+bundle exec rspec
+```
 
-* Database creation
+## API Endpoints
 
-* Database initialization
+### Authenticate (Login)
+```bash
+curl -X POST http://localhost:3000/api/v1/session \
+  -H "Content-Type: application/json" \
+  -d '{"email": "alice@example.com", "pin": "1234"}'
+```
 
-* How to run the test suite
+**Response (201):**
+```json
+{"data": {"token": "eyJhbGciOiJIUzI1NiJ9..."}}
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+### Get Balance
+```bash
+curl http://localhost:3000/api/v1/balance \
+  -H "Authorization: Bearer <token>"
+```
 
-* Deployment instructions
+**Response (200):**
+```json
+{"data": {"balance": "1000.00"}}
+```
 
-* ...
+### Deposit Funds
+```bash
+curl -X POST http://localhost:3000/api/v1/deposit \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{"amount": 50.00}'
+```
+
+**Response (200):**
+```json
+{"data": {"balance": "1050.00"}}
+```
+
+## Seed Data
+
+| User  | Email               | PIN  | Balance |
+|-------|---------------------|------|---------|
+| Alice | alice@example.com   | 1234 | 1000.00 |
+| Bob   | bob@example.com     | 5678 | 500.00  |
+
+## Test
+
+```bash
+bundle exec rspec
+```
+
+## Lint
+
+```bash
+bundle exec rubocop
+```
