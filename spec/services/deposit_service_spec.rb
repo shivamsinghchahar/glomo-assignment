@@ -38,7 +38,7 @@ RSpec.describe DepositService, type: :service do
       it "raises InvalidAmountError" do
         expect {
           DepositService.call(user: user, amount: nil)
-        }.to raise_error(DepositService::InvalidAmountError, "Deposit amount must be greater than zero")
+        }.to raise_error(DepositService::InvalidAmountError, "Amount must be a valid number")
       end
     end
 
