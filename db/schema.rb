@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_01_050210) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_06_114944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "transactions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.decimal "amount", precision: 12, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.uuid "recipient_id", null: false
+    t.uuid "sender_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipient_id"], name: "index_transactions_on_recipient_id"
+    t.index ["sender_id"], name: "index_transactions_on_sender_id"
+    t.index ["status"], name: "index_transactions_on_status"
+  end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.decimal "balance", precision: 12, scale: 2, default: "0.0", null: false
@@ -22,4 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_01_050210) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "transactions", "users", column: "recipient_id"
+  add_foreign_key "transactions", "users", column: "sender_id"
 end
