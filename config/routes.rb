@@ -4,6 +4,7 @@ Rails.application.routes.draw do
       resource :session, only: [ :create ]
       resource :balance, only: [ :show ]
       resource :deposit, only: [ :create ]
+      resource :transfers, only: [ :create ]
     end
   end
 
